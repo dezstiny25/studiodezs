@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f4f0" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Invitation | Studio Dezs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="view.css" />
+    <script src="../supabase/public-config.js" defer></script>
+    <script src="../supabase/client.js" defer></script>
+    <script src="view.js" defer></script>
+  </head>
+  <body class="published-invitation">
+    <a class="skip-link" href="#invitation-content">Skip to invitation</a>
+    <header class="published-header">
+      <a href="../" aria-label="Studio Dezs home"><img src="../assets/logo/studiodezslogo.png" alt="Studio Dezs" /></a>
+      <a href="../">Studio Dezs <span aria-hidden="true">↗</span></a>
+    </header>
+    <main id="invitation-content" class="published-content">
+      <p class="published-status" id="invitation-status" role="status" aria-live="polite">Loading invitation…</p>
+      <div id="invitation-page" hidden></div>
+    </main>
+    <footer class="published-footer">
+      <a href="../">Thoughtfully made by Studio Dezs</a>
+    </footer>
+  </body>
+</html>

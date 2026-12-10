@@ -1,0 +1,13 @@
+project_id = "msjukjvpucqetkzujeve"
+
+[functions.invitations]
+verify_jwt = false
+
+[functions.rsvps]
+verify_jwt = false
+
+[functions.invitation-media]
+verify_jwt = false
+
+[functions.site-admin]
+verify_jwt = false

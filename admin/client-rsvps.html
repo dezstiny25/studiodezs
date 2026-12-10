@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f4f0" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Client RSVP Overview | Studio Dezs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="client-rsvps.css" />
+    <script src="../supabase/public-config.js" defer></script>
+    <script src="../supabase/client.js" defer></script>
+    <script src="client-rsvps.js" defer></script>
+  </head>
+  <body class="client-rsvp-page">
+    <a class="skip-link" href="#client-content">Skip to RSVP list</a>
+    <header class="client-rsvp-header">
+      <a href="../" aria-label="Studio Dezs home"><img src="../assets/logo/studiodezslogo.png" alt="Studio Dezs" /></a>
+      <p>CLIENT EVENT OVERVIEW</p>
+    </header>
+    <main id="client-content" class="client-rsvp-main">
+      <div class="client-rsvp-heading">
+        <div>
+          <p class="client-rsvp-eyebrow">GUEST RESPONSES</p>
+          <h1 id="event-title">RSVP overview</h1>
+          <p id="event-summary">Event details and responses will appear here after the client access link is validated.</p>
+        </div>
+        <div class="client-rsvp-actions">
+          <button type="button" class="client-rsvp-button client-rsvp-button--outline" id="refresh-button">Refresh</button>
+          <button type="button" class="client-rsvp-button client-rsvp-button--outline" id="print-button">Print</button>
+          <button type="button" class="client-rsvp-button" id="export-button" disabled>Download CSV</button>
+        </div>
+      </div>
+
+      <aside class="client-rsvp-warning">
+        This is an unlisted bearer link, not a password-protected account. Anyone with the link can see the names and responses. Please don’t forward it.
+      </aside>
+      <p class="client-rsvp-status" id="client-status" role="status" aria-live="polite">Connecting…</p>
+
+      <div id="rsvp-dashboard" hidden>
+        <div class="client-rsvp-stats" aria-label="RSVP summary">
+          <article><span>Total replies</span><strong id="total-replies">0</strong></article>
+          <article><span>Accepting</span><strong id="accepted-count">0</strong></article>
+          <article><span>Declining</span><strong id="declined-count">0</strong></article>
+          <article><span>Guests attending</span><strong id="attending-count">0</strong></article>
+        </div>
+        <div class="client-rsvp-toolbar">
+          <label class="client-rsvp-search">Search replies
+            <input id="rsvp-search" type="search" placeholder="Name, email, answer…" />
+          </label>
+          <label class="client-rsvp-filter">Attendance
+            <select id="attendance-filter">
+              <option value="all">Everyone</option>
+              <option value="accepts">Accepting</option>
+              <option value="declines">Declining</option>
+            </select>
+          </label>
+        </div>
+        <div class="client-rsvp-list" id="rsvp-list"></div>
+      </div>
+    </main>
+    <footer class="client-rsvp-footer">Prepared by Studio Dezs · Please handle guest details with care.</footer>
+  </body>
+</html>

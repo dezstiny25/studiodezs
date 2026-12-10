@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111111" />
+    <meta
+      name="description"
+      content="Studio Dezs is an independent multimedia creative studio creating thoughtful event photography, cinematic films, and distinctive visual identities."
+    />
+    <title>Studio Dezs — Stories Worth Capturing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="icon" href="data:," />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="site-data.js?v=20261211-1" defer></script>
+    <script src="supabase/public-config.js" defer></script>
+    <script src="supabase/client.js" defer></script>
+    <script src="script.js?v=20261211-1" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header" id="top">
+      <a class="wordmark" href="#top" aria-label="Studio Dezs home">
+        <img class="wordmark__image" src="assets/logo/studiodezslogo.png" alt="Studio Dezs" />
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <span></span><span></span><span class="visually-hidden">Menu</span>
+      </button>
+      <nav class="site-nav" id="primary-nav" aria-label="Main navigation">
+        <a href="#work">Work</a>
+        <a href="#services">Services</a>
+        <a href="#about">Studio</a>
+        <a class="nav-cta" href="#contact">Start a project <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero__image" role="img" aria-label="A live singer performing under concert lights"></div>
+        <div class="hero__veil"></div>
+        <div class="hero__content">
+          <p class="eyebrow hero__eyebrow"><span class="status-dot"></span> Independent creative studio</p>
+          <h1 id="hero-title">Stories worth<br />capturing<span>.</span><br /><em>Designs worth</em><br /><em>remembering.</em></h1>
+          <div class="hero__bottom">
+            <p>Photography, film, and graphic design<br />for moments that move you.</p>
+            <a class="round-link" href="#work" aria-label="Explore our work"><span>↓</span></a>
+          </div>
+        </div>
+        <div class="hero__index"><span>01</span> / 06</div>
+        <div class="hero__caption">Live moments, held in a frame <span>—</span> Studio Dezs</div>
+      </section>
+
+      <section class="intro section-pad reveal" aria-label="Studio introduction">
+        <p class="eyebrow">A little about us <span>—</span> 01</p>
+        <div class="intro__copy">
+          <h2>We make the fleeting<br />feel <em>forever.</em></h2>
+          <div>
+            <p>Studio Dezs is an independent multimedia studio creating honest imagery and thoughtful design. We find the feeling in a room, the story in a glance, and the details that make it yours.</p>
+            <a class="text-link" href="#about">Get to know the studio <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="work section-pad" id="work">
+        <div class="section-heading reveal">
+          <div>
+            <p class="eyebrow">Selected stories <span>—</span> 02</p>
+            <h2>Made to <em>move.</em></h2>
+          </div>
+          <p class="section-heading__note">A collection of people, places<br />and ideas worth remembering.</p>
+        </div>
+        <div class="filters reveal" role="group" aria-label="Filter projects">
+          <button class="filter is-active" type="button" data-filter="All" aria-pressed="true">All work <span>15</span></button>
+          <button class="filter" type="button" data-filter="Event Photography" aria-pressed="false">Event photography</button>
+          <button class="filter" type="button" data-filter="Event Videography" aria-pressed="false">Event videography</button>
+          <button class="filter" type="button" data-filter="Same Day Edit / Video Highlights" aria-pressed="false">SDE / highlights</button>
+          <button class="filter" type="button" data-filter="Corporate Photography" aria-pressed="false">Corporate</button>
+          <button class="filter" type="button" data-filter="Graphic Design" aria-pressed="false">Graphic design</button>
+          <button class="filter" type="button" data-filter="Branding" aria-pressed="false">Branding</button>
+        </div>
+        <div class="project-grid" id="project-grid" aria-live="polite"></div>
+        <div class="work__foot reveal">
+          <span>Thoughtfully made, frame by frame.</span>
+          <a class="text-link" href="#contact">Have a story in mind? <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+      <section class="manifesto">
+        <div class="manifesto__image" role="img" aria-label="Guests sharing a moment at a year-end celebration"></div>
+        <div class="manifesto__content reveal">
+          <p class="eyebrow">Our point of view <span>—</span> 03</p>
+          <h2>Less posing.<br />More <em>presence.</em></h2>
+          <p>Good work starts with paying attention. We make space for the unscripted, stay curious about the details, and create with feeling and purpose.</p>
+          <a class="text-link text-link--light" href="#about">The way we work <span aria-hidden="true">↗</span></a>
+        </div>
+        <span class="manifesto__vertical">STUDIO DEZS — IN GOOD LIGHT</span>
+      </section>
+
+      <section class="services section-pad" id="services">
+        <div class="section-heading reveal">
+          <div>
+            <p class="eyebrow">What we do <span>—</span> 04</p>
+            <h2>Three ways to<br /><em>tell a story.</em></h2>
+          </div>
+          <p class="section-heading__note">One creative partner, from the<br />first idea to the final frame.</p>
+        </div>
+        <div class="service-list">
+          <article class="service-item reveal">
+            <span class="service-item__number">01</span>
+            <div><h3>Photography</h3><p>Event coverage, portraits, and meaningful moments—captured with an eye for the in-between.</p></div>
+            <span class="service-item__deliverables">EVENTS · CORPORATE · PORTRAITS</span>
+            <a href="#contact" aria-label="Inquire about photography">↗</a>
+          </article>
+          <article class="service-item reveal">
+            <span class="service-item__number">02</span>
+            <div><h3>Moving image</h3><p>Cinematic event films, same-day edits, and highlight stories with a sense of place and feeling.</p></div>
+            <span class="service-item__deliverables">EVENT FILMS · SDE · RECAPS</span>
+            <a href="#contact" aria-label="Inquire about videography">↗</a>
+          </article>
+          <article class="service-item reveal">
+            <span class="service-item__number">03</span>
+            <div><h3>Visual design</h3><p>Distinctive identities and considered creative that help ideas find their voice in the world.</p></div>
+            <span class="service-item__deliverables">IDENTITY · CAMPAIGNS · COLLATERAL</span>
+            <a href="#contact" aria-label="Inquire about graphic design">↗</a>
+          </article>
+        </div>
+        <p class="services__note reveal">Every project is different. <a href="#contact">Tell us what you have in mind</a> and we’ll shape a thoughtful proposal together.</p>
+      </section>
+
+      <section class="about section-pad" id="about">
+        <div class="about__image reveal" role="img" aria-label="A portrait from a Dance Alliance studio shoot"></div>
+        <div class="about__copy reveal">
+          <p class="eyebrow">The studio <span>—</span> 05</p>
+          <h2>Creativity in<br />every frame.<br /><em>Purpose in every</em><br /><em>design.</em></h2>
+          <p>Studio Dezs brings photography, videography, and visual design together under one independent creative practice. We believe the best work feels true to the people and ideas behind it.</p>
+          <p>From the first conversation to the final delivery, we work with care, intention, and a little room for the unexpected.</p>
+          <a class="text-link" href="#contact">Let’s make something meaningful <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+      <section class="contact section-pad" id="contact">
+        <div class="contact__intro reveal">
+          <p class="eyebrow">Your story starts here <span>—</span> 06</p>
+          <h2>Have something<br />in <em>mind?</em></h2>
+          <p>Tell us a little about it. We’d love to hear what you’re planning and see how we can bring it to life.</p>
+          <div class="contact__direct">
+            <span>Prefer a direct hello?</span>
+            <a id="studio-email-link" href="mailto:destinymosqueda25@gmail.com">destinymosqueda25@gmail.com <span aria-hidden="true">↗</span></a>
+            <a id="studio-phone-link" href="tel:+639755965032">+63-975-596-5032</a>
+            <a id="studio-facebook-link" href="https://www.facebook.com/profile.php?id=61586734825955" target="_blank" rel="noopener noreferrer">Facebook <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <form class="inquiry-form reveal" id="inquiry-form">
+          <div class="form-row">
+            <label>Full name <span>*</span><input name="name" autocomplete="name" required placeholder="Your name" /></label>
+            <label>Email address <span>*</span><input type="email" name="email" autocomplete="email" required placeholder="you@example.com" /></label>
+          </div>
+          <div class="form-row">
+            <label>Contact number<input type="tel" name="phone" autocomplete="tel" placeholder="+00 000 000 000" /></label>
+            <label>Company / organization<input name="company" autocomplete="organization" placeholder="Optional" /></label>
+          </div>
+          <div class="form-row">
+            <label>Service <span>*</span>
+              <select name="service" required>
+                <option value="" selected disabled>Choose a service</option>
+                <option>Photography</option><option>Videography</option><option>Graphic Design</option><option>Multiple Services</option>
+              </select>
+            </label>
+            <label>Event date<input type="date" name="date" /></label>
+          </div>
+          <div class="form-row">
+            <label>Event location<input name="location" placeholder="City, venue, or online" /></label>
+            <label>Estimated budget<input name="budget" placeholder="Optional" /></label>
+          </div>
+          <label>Tell us about your project <span>*</span><textarea name="message" rows="3" required placeholder="A few details about what you have in mind..."></textarea></label>
+          <div class="form-submit">
+            <button type="submit" class="button button--light">Send inquiry <span aria-hidden="true">↗</span></button>
+            <p id="form-status" role="status" aria-live="polite">Send us a few details and we’ll be in touch.</p>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="wordmark wordmark--footer" href="#top" aria-label="Studio Dezs, back to top">
+        <img class="wordmark__image" src="assets/logo/studiodezslogo.png" alt="Studio Dezs" />
+      </a>
+      <p>Made with care, for the moments that matter.</p>
+      <div class="footer-links">
+        <a id="footer-facebook-link" href="https://www.facebook.com/profile.php?id=61586734825955" target="_blank" rel="noopener noreferrer">Facebook <span aria-hidden="true">↗</span></a>
+        <a id="footer-email-link" href="mailto:destinymosqueda25@gmail.com">Email <span aria-hidden="true">↗</span></a>
+      </div>
+      <span class="footer-copyright">© <span id="year"></span> Studio Dezs</span>
+    </footer>
+
+    <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title">
+      <button class="dialog-close" type="button" aria-label="Close project details">×</button>
+      <div id="dialog-content"></div>
+    </dialog>
+  </body>
+</html>
