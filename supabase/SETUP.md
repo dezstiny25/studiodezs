@@ -25,6 +25,8 @@ values ('YOUR_AUTH_USER_UUID');
 
 Only users listed in `site_admins` can use admin-only Edge Function actions. Do not put an admin password, service-role key, or other server secret in the website or Netlify environment.
 
+For production invitations, open Supabase Dashboard → Authentication → URL Configuration. Set the Site URL to the production admin page (for example, `https://studiodezs.netlify.app/admin/`) and add that same exact URL under Redirect URLs. Use your custom domain's `/admin/` URL instead if that is the address visitors use. The Site URL must not remain `http://localhost:3000`; Supabase uses it as the fallback for invite links when no redirect URL is supplied. After opening a valid invite link, the admin page asks the new user to set a password.
+
 ## 3. Deploy the Edge Functions
 
 ```powershell

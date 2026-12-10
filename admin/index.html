@@ -55,6 +55,31 @@
       <p class="admin-login__footer">Thoughtfully made, frame by frame.</p>
     </main>
 
+    <main class="admin-login" id="invite-activation-screen" hidden>
+      <a class="admin-login__brand" href="../" aria-label="Studio Dezs home">
+        <img src="../assets/logo/studiodezslogo.png" alt="Studio Dezs" />
+        <span>ADMIN WORKSPACE</span>
+      </a>
+      <section class="admin-login__card" aria-labelledby="invite-activation-title">
+        <p class="admin-eyebrow">Studio Dezs · Private workspace</p>
+        <h1 id="invite-activation-title">Finish<br /><em>setup.</em></h1>
+        <p class="admin-login__intro">Choose a password to activate your admin account.</p>
+        <form id="invite-activation-form" class="admin-login-form">
+          <label>
+            New password
+            <input type="password" name="password" autocomplete="new-password" minlength="8" required placeholder="At least 8 characters" />
+          </label>
+          <label>
+            Confirm password
+            <input type="password" name="confirmPassword" autocomplete="new-password" minlength="8" required placeholder="Enter your password again" />
+          </label>
+          <button class="admin-primary-button" type="submit">Set password <span aria-hidden="true">↗</span></button>
+          <p class="admin-status" id="invite-activation-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+      <p class="admin-login__footer">Thoughtfully made, frame by frame.</p>
+    </main>
+
     <div class="admin-shell" id="dashboard-shell" hidden>
       <aside class="admin-sidebar">
         <a class="admin-sidebar__brand" href="../" aria-label="Studio Dezs home">

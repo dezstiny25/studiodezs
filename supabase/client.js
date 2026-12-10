@@ -28,6 +28,53 @@
     global.localStorage.removeItem(SESSION_KEY);
   }
 
+  function clearAuthCallback() {
+    global.history.replaceState(null, "", `${global.location.pathname}${global.location.search}`);
+  }
+
+  function consumeAuthCallback() {
+    const fragment = global.location.hash;
+    if (!fragment || fragment === "#") return null;
+
+    const params = new URLSearchParams(fragment.slice(1));
+    const errorCode = params.get("error_code");
+    if (params.get("error") || errorCode) {
+      clearAuthCallback();
+      return {
+        error: errorCode === "otp_expired"
+          ? "This invitation link has expired or was already used. Request a new invitation."
+          : "This invitation link could not be verified. Request a new invitation.",
+      };
+    }
+
+    const type = params.get("type");
+    const accessToken = params.get("access_token");
+    const refreshToken = params.get("refresh_token");
+    if (!accessToken && !refreshToken && type !== "invite") return null;
+
+    if (type !== "invite" || !accessToken || !refreshToken) {
+      clearAuthCallback();
+      return { error: "This invitation link is invalid. Request a new invitation." };
+    }
+
+    const parsedExpiresIn = Number(params.get("expires_in"));
+    const expiresIn = Number.isFinite(parsedExpiresIn) && parsedExpiresIn > 0
+      ? parsedExpiresIn
+      : 3600;
+    const parsedExpiresAt = Number(params.get("expires_at"));
+    saveSession({
+      access_token: accessToken,
+      refresh_token: refreshToken,
+      token_type: params.get("token_type") || "bearer",
+      expires_in: expiresIn,
+      expires_at: Number.isFinite(parsedExpiresAt) && parsedExpiresAt > 0
+        ? parsedExpiresAt
+        : Math.floor(Date.now() / 1000) + expiresIn,
+    });
+    clearAuthCallback();
+    return { type: "invite" };
+  }
+
   async function authRequest(path, init = {}) {
     const config = getConfig();
     if (!config.url || !config.anonKey) {
@@ -193,6 +240,7 @@
     saveLocalConfig,
     getSession,
     getUser,
+    consumeAuthCallback,
     signIn,
     signOut,
     updateUser,

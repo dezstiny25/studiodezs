@@ -17,10 +17,13 @@ const ALLOWED_IMAGE_TYPES = new Set([
 ]);
 
 const loginScreen = document.querySelector("#login-screen");
+const inviteActivationScreen = document.querySelector("#invite-activation-screen");
 const dashboardShell = document.querySelector("#dashboard-shell");
 const skipLink = document.querySelector(".skip-link");
 const loginForm = document.querySelector("#login-form");
 const loginStatus = document.querySelector("#login-status");
+const inviteActivationForm = document.querySelector("#invite-activation-form");
+const inviteActivationStatus = document.querySelector("#invite-activation-status");
 const makerStatus = document.querySelector("#maker-status");
 const draftsStatus = document.querySelector("#drafts-status");
 const draftList = document.querySelector("#draft-list");
@@ -175,6 +178,7 @@ async function showDashboard() {
   document.querySelector(".admin-demo-pill").textContent = "Supabase connected";
   document.querySelector(".admin-demo-banner").hidden = true;
   loginScreen.hidden = true;
+  inviteActivationScreen.hidden = true;
   dashboardShell.hidden = false;
   skipLink.href = "#dashboard-main";
   renderDrafts();
@@ -195,6 +199,7 @@ async function signOut() {
   }
   currentUser = null;
   dashboardShell.hidden = true;
+  inviteActivationScreen.hidden = true;
   loginScreen.hidden = false;
   skipLink.href = "#login-screen";
   loginForm.reset();
@@ -219,6 +224,40 @@ loginForm.addEventListener("submit", async (event) => {
       console.error("Could not clear the rejected admin session:", signOutError);
     }
     setStatus(loginStatus, `Could not sign in: ${error.message}`, true);
+  } finally {
+    submitButton.disabled = false;
+  }
+});
+
+inviteActivationForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  if (!form.reportValidity()) return;
+
+  const password = form.elements.password.value;
+  const confirmation = form.elements.confirmPassword.value;
+  if (password.length < 8) {
+    setStatus(inviteActivationStatus, "Use at least 8 characters for your password.", true);
+    return;
+  }
+  if (password !== confirmation) {
+    setStatus(inviteActivationStatus, "The passwords do not match.", true);
+    return;
+  }
+
+  const submitButton = form.querySelector('button[type="submit"]');
+  submitButton.disabled = true;
+  let passwordUpdated = false;
+  try {
+    await StudioDezsBackend.updateUser({ password });
+    passwordUpdated = true;
+    form.reset();
+    await showDashboard();
+  } catch (error) {
+    const message = passwordUpdated
+      ? `Your password was set, but admin access could not be verified: ${error.message}`
+      : `Could not set your password: ${error.message}`;
+    setStatus(inviteActivationStatus, message, true);
   } finally {
     submitButton.disabled = false;
   }
@@ -1769,9 +1808,27 @@ function initializeEditor() {
 }
 
 initializeEditor();
-StudioDezsBackend.getSession().then((session) => {
+
+async function initializeAuth() {
+  const callback = StudioDezsBackend.consumeAuthCallback();
+  if (callback?.error) {
+    setStatus(loginStatus, callback.error, true);
+    loginForm.elements.email.focus();
+    return;
+  }
+  if (callback?.type === "invite") {
+    loginScreen.hidden = true;
+    inviteActivationScreen.hidden = false;
+    skipLink.href = "#invite-activation-screen";
+    inviteActivationForm.elements.password.focus();
+    return;
+  }
+
+  const session = await StudioDezsBackend.getSession();
   if (session) return showDashboard();
   loginForm.elements.email.focus();
-}).catch((error) => {
+}
+
+initializeAuth().catch((error) => {
   setStatus(loginStatus, `Could not restore the admin session: ${error.message}`, true);
 });
