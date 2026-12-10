@@ -42,19 +42,19 @@
       clearAuthCallback();
       return {
         error: errorCode === "otp_expired"
-          ? "This invitation link has expired or was already used. Request a new invitation."
-          : "This invitation link could not be verified. Request a new invitation.",
+          ? "This invitation or password recovery link has expired or was already used. Request a new link."
+          : "This account link could not be verified. Request a new link.",
       };
     }
 
     const type = params.get("type");
     const accessToken = params.get("access_token");
     const refreshToken = params.get("refresh_token");
-    if (!accessToken && !refreshToken && type !== "invite") return null;
+    if (!accessToken && !refreshToken && type !== "invite" && type !== "recovery") return null;
 
-    if (type !== "invite" || !accessToken || !refreshToken) {
+    if ((type !== "invite" && type !== "recovery") || !accessToken || !refreshToken) {
       clearAuthCallback();
-      return { error: "This invitation link is invalid. Request a new invitation." };
+      return { error: "This account link is invalid. Request a new link." };
     }
 
     const parsedExpiresIn = Number(params.get("expires_in"));
@@ -72,7 +72,7 @@
         : Math.floor(Date.now() / 1000) + expiresIn,
     });
     clearAuthCallback();
-    return { type: "invite" };
+    return { type: "set-password" };
   }
 
   async function authRequest(path, init = {}) {

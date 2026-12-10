@@ -1816,7 +1816,7 @@ async function initializeAuth() {
     loginForm.elements.email.focus();
     return;
   }
-  if (callback?.type === "invite") {
+  if (callback?.type === "set-password") {
     loginScreen.hidden = true;
     inviteActivationScreen.hidden = false;
     skipLink.href = "#invite-activation-screen";

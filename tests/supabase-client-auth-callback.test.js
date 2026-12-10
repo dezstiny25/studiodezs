@@ -47,7 +47,7 @@ test("invite callback stores the session and removes credentials from the URL", 
   });
   const app = createBackend(`https://studiodezs.netlify.app/admin/#${fragment}`);
 
-  assert.equal(app.backend.consumeAuthCallback().type, "invite");
+  assert.equal(app.backend.consumeAuthCallback().type, "set-password");
   assert.deepEqual(
     JSON.parse(app.values.get("studiodezsSupabaseAuthSession")),
     {
@@ -62,7 +62,24 @@ test("invite callback stores the session and removes credentials from the URL", 
   assert.equal(app.location.hash, "");
 });
 
-test("expired invite callback returns a clear error without saving a session", () => {
+test("recovery callback stores a session and enters password setup", () => {
+  const fragment = new URLSearchParams({
+    access_token: "recovery-access-token",
+    refresh_token: "recovery-refresh-token",
+    expires_in: "1800",
+    type: "recovery",
+  });
+  const app = createBackend(`https://studiodezs.netlify.app/admin/#${fragment}`);
+
+  assert.equal(app.backend.consumeAuthCallback().type, "set-password");
+  assert.equal(
+    JSON.parse(app.values.get("studiodezsSupabaseAuthSession")).access_token,
+    "recovery-access-token",
+  );
+  assert.equal(app.location.hash, "");
+});
+
+test("expired auth callback returns a clear error without saving a session", () => {
   const fragment = new URLSearchParams({
     error: "access_denied",
     error_code: "otp_expired",
@@ -72,7 +89,7 @@ test("expired invite callback returns a clear error without saving a session", (
 
   assert.equal(
     app.backend.consumeAuthCallback().error,
-    "This invitation link has expired or was already used. Request a new invitation.",
+    "This invitation or password recovery link has expired or was already used. Request a new link.",
   );
   assert.equal(app.values.has("studiodezsSupabaseAuthSession"), false);
   assert.equal(app.history.replacedUrl, "/admin/");
